@@ -334,7 +334,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "codemax-desktop"
+name = "codeapex-desktop"
 version = "0.0.0"
 dependencies = [
  "flate2",

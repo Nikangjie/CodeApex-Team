@@ -1,4 +1,4 @@
-# CodeMax Autonomous Tool Loop Implementation Plan
+# CodeApex Autonomous Tool Loop Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `test-driven-development` for every behavior change and keep this checklist updated task by task. Do not commit unless the user explicitly requests it.
 
@@ -102,7 +102,7 @@ def advance_autonomous_agent(state: AgentState) -> AgentState:
 ### Task 6: 接入产品级系统提示词
 
 - [ ] 新增红灯测试，断言模型首条 system message 包含产品基础提示词和动态 `repository_root/worktree/allowed_tools`，且不包含开发机固定盘符或密钥。
-- [ ] 创建 `agent/app/system_prompt.py`，优先从打包资源目录加载 `codemax-programming-assistant.md`，开发态从仓库根解析；缺失时抛稳定配置错误。
+- [ ] 创建 `agent/app/system_prompt.py`，优先从打包资源目录加载 `codeapex-programming-assistant.md`，开发态从仓库根解析；缺失时抛稳定配置错误。
 - [ ] 将动态 Runtime 上下文作为独立 system message 追加，避免修改基础提示词文件和污染缓存。
 - [ ] 更新 Agent 打包/资源清单，确保安装态包含提示词。
 - [ ] 运行提示词加载测试和现有隐私测试。

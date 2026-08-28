@@ -628,7 +628,7 @@ mod tests {
         fn new(label: &str) -> Self {
             let id = NEXT_TEMP_ID.fetch_add(1, Ordering::Relaxed);
             let path = std::env::temp_dir().join(format!(
-                "codemax-isolated-copy-{label}-{}-{id}",
+                "codeapex-isolated-copy-{label}-{}-{id}",
                 std::process::id()
             ));
             fs::create_dir_all(&path).expect("create temporary test directory");
@@ -697,7 +697,7 @@ mod tests {
     }
 
     #[test]
-    fn excludes_dependency_build_and_codemax_artifact_directories() {
+    fn excludes_dependency_build_and_codeapex_artifact_directories() {
         let temp = TempDir::new("excluded");
         let source = temp.path().join("source");
         let workspace_root = temp.path().join("workspaces");

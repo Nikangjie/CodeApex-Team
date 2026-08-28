@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const agentRoot = path.join(root, 'agent');
 const buildRoot = path.join(root, 'output', 'build', 'agent-runtime');
 const runtimeRoot = path.join(root, 'output', 'runtime', 'agent');
-const executableName = process.platform === 'win32' ? 'codemax-agent.exe' : 'codemax-agent';
+const executableName = process.platform === 'win32' ? 'codeapex-agent.exe' : 'codeapex-agent';
 const runtimeTarget = path.join(runtimeRoot, executableName);
 rmSync(runtimeTarget, { force: true });
 
@@ -39,7 +39,7 @@ const result = spawnSync(
     path.join(buildRoot, 'dist'),
     '--workpath',
     path.join(buildRoot, 'work'),
-    path.join(agentRoot, 'codemax_agent.spec'),
+    path.join(agentRoot, 'codeapex_agent.spec'),
   ],
   { cwd: agentRoot, stdio: 'inherit', shell: false },
 );

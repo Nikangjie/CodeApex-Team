@@ -900,7 +900,7 @@ mod tests {
     use super::{dispatch_agent_tool_call, AgentToolCallRequest};
 
     fn test_storage() -> (ManagedStorage, PathBuf) {
-        let root = std::env::temp_dir().join(format!("codemax-dispatch-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-dispatch-{}", Uuid::new_v4()));
         let worktree = root.join("worktree");
         fs::create_dir_all(&worktree).expect("create worktree");
         fs::write(worktree.join("needle.txt"), "find this needle\n").expect("write fixture");

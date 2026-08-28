@@ -8,7 +8,7 @@ from app.core.config import load_settings
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Codemax Agent Engine", version="0.0.0")
+    app = FastAPI(title="CodeApex Agent Engine", version="0.0.0")
     app.include_router(health_router)
     app.include_router(memory_router)
     app.include_router(models_router)

@@ -408,7 +408,7 @@ mod tests {
     use uuid::Uuid;
 
     fn model_storage() -> (ManagedStorage, std::path::PathBuf) {
-        let root = std::env::temp_dir().join(format!("codemax-models-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-models-{}", Uuid::new_v4()));
         let store = SqliteStore::open_in_memory().expect("open sqlite");
         store.migrate().expect("migrate sqlite");
         let storage = ManagedStorage {
@@ -430,7 +430,7 @@ mod tests {
                 id: Some("model-default".to_string()),
                 provider: "openai-compatible".to_string(),
                 base_url: "https://api.example.test/v1".to_string(),
-                model_name: "codemax-test".to_string(),
+                model_name: "codeapex-test".to_string(),
                 api_key: Some(secret.to_string()),
                 clear_api_key: false,
             },
@@ -466,7 +466,7 @@ mod tests {
                 id: None,
                 provider: "openai-compatible".to_string(),
                 base_url: String::new(),
-                model_name: "codemax-test".to_string(),
+                model_name: "codeapex-test".to_string(),
                 api_key: Some(secret.to_string()),
                 clear_api_key: false,
             },
@@ -493,7 +493,7 @@ mod tests {
                 id: None,
                 provider: "openai-compatible".to_string(),
                 base_url: "https://model.example.test/v1".to_string(),
-                model_name: "codemax-runtime".to_string(),
+                model_name: "codeapex-runtime".to_string(),
                 api_key: Some(secret.to_string()),
                 clear_api_key: false,
             },
@@ -515,7 +515,7 @@ mod tests {
         );
         assert_eq!(
             runtime_env.get("CODEMAX_MODEL_NAME").map(String::as_str),
-            Some("codemax-runtime")
+            Some("codeapex-runtime")
         );
         assert_eq!(
             runtime_env.get("CODEMAX_MODEL_API_KEY").map(String::as_str),
@@ -555,7 +555,7 @@ mod tests {
                 id: None,
                 provider: "openai-compatible".to_string(),
                 base_url: "https://api.example.test/v1".to_string(),
-                model_name: "codemax-test".to_string(),
+                model_name: "codeapex-test".to_string(),
                 api_key: None,
                 clear_api_key: false,
             },

@@ -14,4 +14,4 @@ for package in ("fastapi", "langgraph", "openai", "pydantic", "uvicorn"):
 
 a = Analysis([str(root / "app" / "main.py")], pathex=[str(root)], binaries=binaries, datas=datas, hiddenimports=hiddenimports, noarchive=False)
 pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name="codemax-agent", console=False)
+exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name="codeapex-agent", console=False)

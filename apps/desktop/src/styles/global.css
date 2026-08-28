@@ -5319,7 +5319,7 @@ button:disabled {
   font-weight: 650;
 }
 
-.codemax-minimal-shell {
+.codeapex-minimal-shell {
   --background: 247 247 248;
   --foreground: 29 29 31;
   --border: 227 227 231;
@@ -5342,83 +5342,83 @@ button:disabled {
   grid-template-columns: 304px minmax(0, 1fr);
 }
 
-.codemax-minimal-shell .codex-window-menubar {
+.codeapex-minimal-shell .codex-window-menubar {
   border-bottom: 1px solid #e5e5e8;
   background: rgb(247 247 248 / 92%);
   backdrop-filter: blur(18px);
 }
 
-.codemax-minimal-shell .codex-menu-items button,
-.codemax-minimal-shell .codex-window-controls {
+.codeapex-minimal-shell .codex-menu-items button,
+.codeapex-minimal-shell .codex-window-controls {
   color: #6e6e73;
 }
 
-.codemax-minimal-shell .codex-thread-sidebar {
+.codeapex-minimal-shell .codex-thread-sidebar {
   gap: 14px;
   border-right: 1px solid #dcdce0;
   background: #efeff1;
   padding: 14px 12px;
 }
 
-.codemax-minimal-shell .codex-sidebar-action,
-.codemax-minimal-shell .codex-account-button,
-.codemax-minimal-shell .codex-project-root,
-.codemax-minimal-shell .codex-thread-item,
-.codemax-minimal-shell .codex-sidebar-link {
+.codeapex-minimal-shell .codex-sidebar-action,
+.codeapex-minimal-shell .codex-account-button,
+.codeapex-minimal-shell .codex-project-root,
+.codeapex-minimal-shell .codex-thread-item,
+.codeapex-minimal-shell .codex-sidebar-link {
   color: #4e4e56;
 }
 
-.codemax-minimal-shell .codex-sidebar-action,
-.codemax-minimal-shell .codex-project-root,
-.codemax-minimal-shell .codex-account-button,
-.codemax-minimal-shell .codex-thread-item {
+.codeapex-minimal-shell .codex-sidebar-action,
+.codeapex-minimal-shell .codex-project-root,
+.codeapex-minimal-shell .codex-account-button,
+.codeapex-minimal-shell .codex-thread-item {
   border-radius: 8px;
 }
 
-.codemax-minimal-shell .codex-sidebar-action:hover,
-.codemax-minimal-shell .codex-project-root:hover,
-.codemax-minimal-shell .codex-thread-item:hover,
-.codemax-minimal-shell .codex-account-button:hover {
+.codeapex-minimal-shell .codex-sidebar-action:hover,
+.codeapex-minimal-shell .codex-project-root:hover,
+.codeapex-minimal-shell .codex-thread-item:hover,
+.codeapex-minimal-shell .codex-account-button:hover {
   background: rgb(255 255 255 / 72%);
 }
 
-.codemax-minimal-shell .codex-thread-item.active,
-.codemax-minimal-shell .codex-sidebar-action.active {
+.codeapex-minimal-shell .codex-thread-item.active,
+.codeapex-minimal-shell .codex-sidebar-action.active {
   background: #ffffff;
   color: #1d1d1f;
   box-shadow: inset 2px 0 0 #0a84ff;
 }
 
-.codemax-minimal-shell .codex-new-thread-button {
+.codeapex-minimal-shell .codex-new-thread-button {
   border: 1px solid #dcdce0;
   background: #ffffff;
   color: #1d1d1f;
 }
 
-.codemax-minimal-shell .codex-section-label,
-.codemax-minimal-shell .codex-task-filter,
-.codemax-minimal-shell .codex-thread-empty,
-.codemax-minimal-shell .codex-account-button small,
-.codemax-minimal-shell .codex-thread-item time {
+.codeapex-minimal-shell .codex-section-label,
+.codeapex-minimal-shell .codex-task-filter,
+.codeapex-minimal-shell .codex-thread-empty,
+.codeapex-minimal-shell .codex-account-button small,
+.codeapex-minimal-shell .codex-thread-item time {
   color: #8a8a92;
 }
 
-.codemax-minimal-shell .codex-main-pane {
+.codeapex-minimal-shell .codex-main-pane {
   background: #f7f7f8;
 }
 
-.codemax-minimal-shell .codex-titlebar {
+.codeapex-minimal-shell .codex-titlebar {
   border-bottom: 1px solid #e5e5e8;
   background: #f7f7f8;
 }
 
-.codemax-minimal-shell .topbar-meta {
+.codeapex-minimal-shell .topbar-meta {
   border-color: #e3e3e7;
   background: #ffffff;
   color: #6e6e73;
 }
 
-.codemax-minimal-shell .is-home-canvas {
+.codeapex-minimal-shell .is-home-canvas {
   padding: 0;
 }
 

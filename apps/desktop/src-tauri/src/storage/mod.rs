@@ -3661,7 +3661,7 @@ mod tests {
                 task_type: "custom",
                 status: "created",
                 repository_path: "D:/projects/demo",
-                worktree_path: Some("D:/codemax/app-data/worktrees/task-001"),
+                worktree_path: Some("D:/codeapex/app-data/worktrees/task-001"),
                 branch_name: Some("agent/task-001"),
                 target_branch: "main",
                 workspace_kind: "git_worktree",
@@ -3866,7 +3866,7 @@ mod tests {
                 task_type: "bugfix",
                 status: "created",
                 repository_path: "D:/projects/demo",
-                worktree_path: Some("D:/codemax/app-data/worktrees/task-001"),
+                worktree_path: Some("D:/codeapex/app-data/worktrees/task-001"),
                 branch_name: Some("agent/task-001"),
                 target_branch: "main",
                 workspace_kind: "git_worktree",
@@ -3886,7 +3886,7 @@ mod tests {
         assert!(!created.original_write_authorized);
         assert_eq!(
             created.worktree_path.as_deref(),
-            Some("D:/codemax/app-data/worktrees/task-001")
+            Some("D:/codeapex/app-data/worktrees/task-001")
         );
 
         tasks
@@ -3903,13 +3903,13 @@ mod tests {
         let updated = tasks
             .update_worktree_metadata(
                 "task-001",
-                "D:/codemax/app-data/worktrees/task-001",
+                "D:/codeapex/app-data/worktrees/task-001",
                 "agent/task-001",
             )
             .expect("update worktree metadata");
         assert_eq!(
             updated.worktree_path.as_deref(),
-            Some("D:/codemax/app-data/worktrees/task-001")
+            Some("D:/codeapex/app-data/worktrees/task-001")
         );
         assert_eq!(updated.branch_name.as_deref(), Some("agent/task-001"));
 
@@ -4016,7 +4016,7 @@ mod tests {
                 id: "model-default",
                 provider: "openai-compatible",
                 base_url: "https://api.example.test/v1",
-                model_name: "codemax-test-model",
+                model_name: "codeapex-test-model",
                 api_key_secret_ref: Some("secret://model-default"),
             })
             .expect("save model config");
@@ -4026,7 +4026,7 @@ mod tests {
                 .expect("get model config")
                 .unwrap()
                 .model_name,
-            "codemax-test-model"
+            "codeapex-test-model"
         );
 
         let settings = AppSettingsRepository::new(store.connection());
@@ -4105,7 +4105,7 @@ mod tests {
         create_test_task(&store);
 
         let root =
-            std::env::temp_dir().join(format!("codemax-storage-test-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("codeapex-storage-test-{}", uuid::Uuid::new_v4()));
         let roots = StorageRoots::from_app_data_dir(&root);
         let paths = roots.task_artifact_paths("task-001");
 
@@ -4179,7 +4179,7 @@ mod tests {
                 reasoning_effort: &profile.reasoning_effort,
                 permission_level: &profile.permission_level,
                 network_policy: &profile.network_policy,
-                allowed_paths_json: "[\"D:/codemax/app-data/worktrees/task-001\"]",
+                allowed_paths_json: "[\"D:/codeapex/app-data/worktrees/task-001\"]",
                 allowed_commands_json: "[\"npm test\"]",
                 validation_command: Some("npm test"),
                 token_budget_total: profile.token_budget_total,
@@ -4515,7 +4515,7 @@ mod tests {
     #[test]
     fn bound_approval_cannot_replay_after_database_restart() {
         let root =
-            std::env::temp_dir().join(format!("codemax-approval-restart-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("codeapex-approval-restart-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&root).expect("create temp");
         let database = root.join("app.db");
         {
@@ -4547,7 +4547,7 @@ mod tests {
     #[test]
     fn concurrent_consumers_allow_exactly_one_winner() {
         let root =
-            std::env::temp_dir().join(format!("codemax-approval-race-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("codeapex-approval-race-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&root).expect("create temp");
         let database = root.join("app.db");
         {

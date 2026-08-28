@@ -191,7 +191,7 @@ mod tests {
     #[test]
     fn repository_path_selection_rejects_missing_directory() {
         let missing_path =
-            std::env::temp_dir().join(format!("codemax-missing-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("codeapex-missing-{}", uuid::Uuid::new_v4()));
 
         let error = repository_path_selection(&missing_path).expect_err("missing path should fail");
 
@@ -211,7 +211,7 @@ mod tests {
 
     #[test]
     fn repository_path_selection_accepts_existing_non_git_directory() {
-        let path = std::env::temp_dir().join(format!("codemax-project-{}", uuid::Uuid::new_v4()));
+        let path = std::env::temp_dir().join(format!("codeapex-project-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&path).expect("create project directory");
 
         let selection = repository_path_selection(&path).expect("non-git directory is selectable");

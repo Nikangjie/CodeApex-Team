@@ -547,7 +547,7 @@ mod tests {
 
     fn temp_path(label: &str) -> PathBuf {
         std::env::temp_dir().join(format!(
-            "codemax-file-transaction-{label}-{}",
+            "codeapex-file-transaction-{label}-{}",
             Uuid::new_v4()
         ))
     }

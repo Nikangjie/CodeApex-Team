@@ -119,5 +119,5 @@ pub fn run() {
             commands::worktree::cleanup_task_worktree
         ])
         .run(tauri::generate_context!())
-        .expect("failed to run Codemax desktop application");
+        .expect("failed to run CodeApex desktop application");
 }

@@ -4,7 +4,7 @@
 
 S6 builds the first usable desktop UI shell for the Agent programming task console. It turns the existing repository selector into a workspace-first command surface with task overview, task detail, approval, settings, storage, memory, language, and appearance entry points.
 
-The design follows the user-approved reference file `D:\codemax\workspace-first-ui-preview.html`: calm engineering-console style, high information density, restrained visual treatment, visible storage and memory transparency, and default minimal UI with future style switching.
+The design follows the user-approved reference file `D:\codeapex\workspace-first-ui-preview.html`: calm engineering-console style, high information density, restrained visual treatment, visible storage and memory transparency, and default minimal UI with future style switching.
 
 ## User Approval Baseline
 

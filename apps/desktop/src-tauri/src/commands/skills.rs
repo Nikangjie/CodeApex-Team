@@ -183,7 +183,7 @@ mod tests {
     use super::*;
 
     fn temp_path(label: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("codemax-skills-{label}-{}", uuid::Uuid::new_v4()))
+        std::env::temp_dir().join(format!("codeapex-skills-{label}-{}", uuid::Uuid::new_v4()))
     }
 
     #[test]

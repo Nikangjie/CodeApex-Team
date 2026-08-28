@@ -1,4 +1,4 @@
-# CodeMax D Line Settings, Storage, And Launch Readiness Design
+# CodeApex D Line Settings, Storage, And Launch Readiness Design
 
 ## Scope
 
@@ -7,7 +7,7 @@ This design covers the first D-line delivery slice after the A task chain is com
 - Model configuration and connection testing.
 - Transparent storage paths, usage, and cleanup policy.
 - Persisted UI language and theme settings.
-- Official CodeMax icon wiring.
+- Official CodeApex icon wiring.
 - Startup health checks for user-actionable launch problems.
 - Smoke checks that can run against the desktop app and backend commands.
 
@@ -31,7 +31,7 @@ The desktop app is a Tauri + React application:
 - i18n dictionaries live in `apps/desktop/src/i18n/locales`.
 - Tauri commands already provide `get_storage_roots`, `get_model_config`, and `save_model_config`.
 - Storage roots are runtime-configurable through `CODEMAX_APP_DATA_DIR`, `CODEMAX_ARTIFACT_ROOT`, `CODEMAX_WORKTREE_ROOT`, and `CODEMAX_DATABASE_URL`.
-- The required brand image exists at `D:\codemax\ico\CodeMax.png`.
+- The required brand image exists at `D:\codeapex\ico\CodeApex.png`.
 
 ## Approach
 
@@ -168,7 +168,7 @@ The panel should not read as a marketing card. It is a diagnostic surface for re
 
 ### Icon Wiring
 
-Use `D:\codemax\ico\CodeMax.png` as the source for Tauri icons. Generate or update the Tauri icon assets needed by Windows builds, then reference them through `tauri.conf.json` bundle icon settings.
+Use `D:\codeapex\ico\CodeApex.png` as the source for Tauri icons. Generate or update the Tauri icon assets needed by Windows builds, then reference them through `tauri.conf.json` bundle icon settings.
 
 ## Data And Error Handling
 
@@ -203,6 +203,6 @@ If a command cannot run in the local environment, report the exact blocker and t
 - Users can preview and run cleanup for temporary data without deleting permanent evidence.
 - Locale and theme settings persist across app reloads.
 - Startup health exposes model, storage, database, and Agent readiness problems.
-- The app icon uses the official CodeMax asset source.
+- The app icon uses the official CodeApex asset source.
 - New UI copy exists in Chinese and English.
 - No API key plaintext appears in UI, SQLite, logs, or command output.

@@ -172,7 +172,7 @@ fn s11_acceptance_covers_repository_approval_and_memory_edges() {
     assert!(git::validate_repository(&repository)
         .expect("validate demo repo")
         .path
-        .contains("codemax-s11-edges"));
+        .contains("codeapex-s11-edges"));
 
     let storage_root = temp_path("edge-storage");
     let storage = acceptance_storage(&storage_root);
@@ -430,9 +430,9 @@ fn demo_repository(label: &str) -> PathBuf {
     run_git(&repository, &["init"]);
     run_git(
         &repository,
-        &["config", "user.email", "codemax@example.test"],
+        &["config", "user.email", "codeapex@example.test"],
     );
-    run_git(&repository, &["config", "user.name", "Codemax Test"]);
+    run_git(&repository, &["config", "user.name", "CodeApex Test"]);
     fs::write(
         repository.join("src").join("feature.py"),
         "def enabled():\n    return False\n",
@@ -463,7 +463,7 @@ exit 1
 }
 
 fn temp_path(label: &str) -> PathBuf {
-    std::env::temp_dir().join(format!("codemax-s11-{label}-{}", uuid::Uuid::new_v4()))
+    std::env::temp_dir().join(format!("codeapex-s11-{label}-{}", uuid::Uuid::new_v4()))
 }
 
 fn run_git(path: &Path, args: &[&str]) {

@@ -2000,7 +2000,7 @@ mod a_line_tests {
             task_id: "task-a-line".to_string(),
             purpose: purpose.to_string(),
             command: "npm run check".to_string(),
-            cwd: "E:/codemax".to_string(),
+            cwd: "E:/codeapex".to_string(),
             status: status.to_string(),
             stdout_path: None,
             stderr_path: None,
@@ -2026,9 +2026,9 @@ mod a_line_tests {
         let path = temp_path(label);
         fs::create_dir_all(&path).expect("create repository");
         run_git(&path, &["init"]);
-        run_git(&path, &["config", "user.email", "codemax@example.test"]);
-        run_git(&path, &["config", "user.name", "Codemax Test"]);
-        fs::write(path.join("README.md"), "# CodeMax A-line smoke\n").expect("write readme");
+        run_git(&path, &["config", "user.email", "codeapex@example.test"]);
+        run_git(&path, &["config", "user.name", "CodeApex Test"]);
+        fs::write(path.join("README.md"), "# CodeApex A-line smoke\n").expect("write readme");
         run_git(&path, &["add", "."]);
         run_git(&path, &["commit", "-m", "initial commit"]);
         path
@@ -2050,15 +2050,15 @@ mod a_line_tests {
     }
 
     fn temp_path(label: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("codemax-{label}-{}", Uuid::new_v4()))
+        std::env::temp_dir().join(format!("codeapex-{label}-{}", Uuid::new_v4()))
     }
 
     fn non_git_temp_path(label: &str) -> PathBuf {
         std::env::var_os("ProgramData")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
-            .join("CodeMaxTests")
-            .join(format!("codemax-{label}-{}", Uuid::new_v4()))
+            .join("CodeApexTests")
+            .join(format!("codeapex-{label}-{}", Uuid::new_v4()))
     }
 }
 
@@ -2301,8 +2301,8 @@ mod tests {
 
     #[test]
     fn repository_id_is_stable_and_prefixed() {
-        assert_eq!(repository_id("E:/codemax"), repository_id("E:/codemax"));
-        assert!(repository_id("E:/codemax").starts_with("repo-"));
+        assert_eq!(repository_id("E:/codeapex"), repository_id("E:/codeapex"));
+        assert!(repository_id("E:/codeapex").starts_with("repo-"));
     }
 
     #[test]

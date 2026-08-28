@@ -3053,10 +3053,10 @@ fn write_diff_patch(
         .map(|raw| sanitize_evidence_text(&raw))
         .unwrap_or_else(|| {
             let mut fallback = String::from(
-                "# CodeMax sanitized diff reference\n# Original diff content was not available in local artifact storage.\n",
+                "# CodeApex sanitized diff reference\n# Original diff content was not available in local artifact storage.\n",
             );
             for file in changed_files {
-                fallback.push_str(&format!("diff --codemax-placeholder {file}\n"));
+                fallback.push_str(&format!("diff --codeapex-placeholder {file}\n"));
             }
             fallback
         });
@@ -3587,7 +3587,7 @@ mod tests {
                 status: "failed".to_string(),
                 message: "npm run build failed".to_string(),
                 evidence_path: Some(
-                    "D:/codemax/app-data/tasks/task-s12-proof/report.json".to_string(),
+                    "D:/codeapex/app-data/tasks/task-s12-proof/report.json".to_string(),
                 ),
             },
         )
@@ -3728,7 +3728,7 @@ mod tests {
                 status: "blocked".to_string(),
                 message: "Sensitive path requires manual review.".to_string(),
                 evidence_path: Some(
-                    "D:/codemax/app-data/tasks/task-s12-proof/risk.json".to_string(),
+                    "D:/codeapex/app-data/tasks/task-s12-proof/risk.json".to_string(),
                 ),
             },
         )
@@ -3861,7 +3861,7 @@ mod tests {
     }
 
     fn proof_pack_storage() -> (ManagedStorage, PathBuf) {
-        let root = std::env::temp_dir().join(format!("codemax-s12-proof-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-s12-proof-{}", Uuid::new_v4()));
         let store = SqliteStore::open_in_memory().expect("open sqlite");
         store.migrate().expect("migrate sqlite");
         (
@@ -3883,12 +3883,12 @@ mod tests {
                 description: "Generate proof pack",
                 task_type: "custom",
                 status: "completed",
-                repository_path: "D:/codemax",
-                worktree_path: Some("D:/codemax/.worktrees/task-s12-proof"),
+                repository_path: "D:/codeapex",
+                worktree_path: Some("D:/codeapex/.worktrees/task-s12-proof"),
                 branch_name: Some("codex/task-s12-proof"),
                 target_branch: "main",
                 workspace_kind: "git_worktree",
-                source_path: "D:/codemax",
+                source_path: "D:/codeapex",
                 original_write_authorized: false,
                 workspace_estimated_bytes: 0,
                 model_id: None,
@@ -3909,7 +3909,7 @@ mod tests {
                 task_id: "task-s12-proof",
                 purpose: "validation",
                 command: "npm run check",
-                cwd: "D:/codemax",
+                cwd: "D:/codeapex",
                 status: "passed",
                 stdout_path: None,
                 stderr_path: None,
@@ -3922,8 +3922,8 @@ mod tests {
                 id: "artifact-s12-proof",
                 task_id: "task-s12-proof",
                 changed_files: r#"[{"path":"apps/desktop/src/main.tsx"}]"#,
-                diff_path: Some("D:/codemax/app-data/tasks/task-s12-proof/diff.patch"),
-                test_report_path: Some("D:/codemax/app-data/tasks/task-s12-proof/report.json"),
+                diff_path: Some("D:/codeapex/app-data/tasks/task-s12-proof/diff.patch"),
+                test_report_path: Some("D:/codeapex/app-data/tasks/task-s12-proof/report.json"),
                 screenshots: "[]",
                 summary: "Delivery summary",
                 commit_message: "feat: proof task",
@@ -3939,7 +3939,7 @@ mod tests {
                 reasoning_effort: "medium",
                 permission_level: "workspace-write",
                 network_policy: "disabled",
-                allowed_paths_json: r#"["D:/codemax"]"#,
+                allowed_paths_json: r#"["D:/codeapex"]"#,
                 allowed_commands_json: r#"["npm run check"]"#,
                 validation_command: Some("npm run check"),
                 token_budget_total: 4000,
@@ -4028,7 +4028,7 @@ mod tests {
                 commit_message: "feat: proof task",
                 conflict_files: "[]",
                 error_reason: None,
-                record_path: Some("D:/codemax/app-data/tasks/task-s12-proof/merge.json"),
+                record_path: Some("D:/codeapex/app-data/tasks/task-s12-proof/merge.json"),
             })
             .expect("record merge preview");
     }

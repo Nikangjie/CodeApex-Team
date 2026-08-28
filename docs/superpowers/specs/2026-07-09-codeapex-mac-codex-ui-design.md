@@ -1,15 +1,15 @@
-# CodeMax Mac Codex Minimal 全应用 UI 设计稿
+# CodeApex Mac Codex Minimal 全应用 UI 设计稿
 
 ## 1. 设计定位
 
-CodeMax 默认 UI 采用 **Mac Codex Minimal**。它的目标不是做传统后台首页，也不是展示内部框架能力，而是让用户打开应用后立刻进入类似 Codex 桌面版的新对话工作台：左侧是项目与对话，中央是干净的新任务 composer，设置页像 Codex 一样清晰、安静、可配置。
+CodeApex 默认 UI 采用 **Mac Codex Minimal**。它的目标不是做传统后台首页，也不是展示内部框架能力，而是让用户打开应用后立刻进入类似 Codex 桌面版的新对话工作台：左侧是项目与对话，中央是干净的新任务 composer，设置页像 Codex 一样清晰、安静、可配置。
 
-本设计覆盖整个桌面应用，包括启动页、首页、任务线程、搜索、技能、设置、模型与思考强度、存储、审批、交付、国际化和可访问性。用户正在制作的 CodeMax 启动动画后续作为资源接入，不影响本设计的落地。
+本设计覆盖整个桌面应用，包括启动页、首页、任务线程、搜索、技能、设置、模型与思考强度、存储、审批、交付、国际化和可访问性。用户正在制作的 CodeApex 启动动画后续作为资源接入，不影响本设计的落地。
 
 ## 2. 核心原则
 
 1. **打开即可工作**：首页只回答“我们该做什么？”，不展示内部系统框架、模块宣传或仪表盘。
-2. **像 Codex 桌面版**：左侧导航 + 项目/对话列表 + 中央 composer，保留 CodeMax 的本地、隐私、技能和交付特性。
+2. **像 Codex 桌面版**：左侧导航 + 项目/对话列表 + 中央 composer，保留 CodeApex 的本地、隐私、技能和交付特性。
 3. **像 Mac 应用**：浅色、留白、细边框、轻阴影、柔和动效，默认克制。
 4. **技能优先**：首页和侧栏展示 Skills，不展示插件。技能来自工作区或全局 `.codemax` 文件夹。
 5. **设置讲人话**：模型强度和思考强度要说明“低在哪儿、高在哪儿、好处和代价是什么”。
@@ -18,7 +18,7 @@ CodeMax 默认 UI 采用 **Mac Codex Minimal**。它的目标不是做传统后�
 ## 3. 全应用结构
 
 ```text
-CodeMax Desktop
+CodeApex Desktop
   Splash / Startup
   Home / New Conversation
   Conversation / Task Thread
@@ -129,7 +129,7 @@ background: #F4F4F5
 
 项目
   D:
-  codemax
+  codeapex
     设计启动动画
     制定三人并行方案
     梳理可并行编写项
@@ -235,7 +235,7 @@ Inspector 默认折叠，使用右上角按钮展开。用户需要审计、存�
 
 ## 8. 技能页
 
-技能页是插件页的替代品。目标是让用户知道 CodeMax 当前能调用哪些技能，以及它们从哪里来。
+技能页是插件页的替代品。目标是让用户知道 CodeApex 当前能调用哪些技能，以及它们从哪里来。
 
 ### 8.1 技能页布局
 
@@ -270,7 +270,7 @@ Skills Page
 
 设置页必须像 Codex 桌面版设置：左侧分类，右侧详情，留白充足，行式配置，避免拥挤。
 
-设置页只展示 CodeMax 已经规划或实际具备的能力，不照搬参考图里不存在的入口。参考图中的 MCP、浏览器、电脑操控、宠物等入口不进入 CodeMax 设置，除非后续产品需求明确加入。
+设置页只展示 CodeApex 已经规划或实际具备的能力，不照搬参考图里不存在的入口。参考图中的 MCP、浏览器、电脑操控、宠物等入口不进入 CodeApex 设置，除非后续产品需求明确加入。
 
 ### 9.1 设置页外壳
 
@@ -303,7 +303,7 @@ padding-bottom: 96px
 
 ### 9.2 设置分类
 
-最终分类按 CodeMax 现有能力收敛为：
+最终分类按 CodeApex 现有能力收敛为：
 
 ```text
 个人
@@ -363,7 +363,7 @@ Grouped rows
 
 ### 9.4 常规
 
-常规页保留 CodeMax 有实际含义的内容：
+常规页保留 CodeApex 有实际含义的内容：
 
 1. 工作模式
 2. 权限默认值
@@ -381,24 +381,24 @@ Grouped rows
 同样强大，技术细节更少
 ```
 
-CodeMax 默认选择 `适用于编程`。它影响默认思考强度、权限提示密度、验证建议和交付证据显示程度。
+CodeApex 默认选择 `适用于编程`。它影响默认思考强度、权限提示密度、验证建议和交付证据显示程度。
 
 权限 group 使用行式 toggle：
 
 ```text
 默认权限
-允许 CodeMax 读取并编辑所选工作区中的文件。必要时会请求额外访问。
+允许 CodeApex 读取并编辑所选工作区中的文件。必要时会请求额外访问。
 
 自动审核
-CodeMax 可以自动审核低风险额外访问请求，高风险操作仍需用户确认。
+CodeApex 可以自动审核低风险额外访问请求，高风险操作仍需用户确认。
 
 完全访问权限
-允许 CodeMax 在明确授权后访问更大范围。开启时必须显示风险提示。
+允许 CodeApex 在明确授权后访问更大范围。开启时必须显示风险提示。
 ```
 
 ### 9.5 外观
 
-外观页参考图 2 的结构，但只保留 CodeMax 需要的主题能力：
+外观页参考图 2 的结构，但只保留 CodeApex 需要的主题能力：
 
 1. 系统
 2. 浅色
@@ -426,7 +426,7 @@ UI 字体
 减少动态效果
 ```
 
-如果选择 `Mac Minimal`，强调色默认使用 CodeMax 品牌蓝 `#0A84FF`，不使用大面积蓝色背景。主题预览里可以展示一小段 Diff，用来验证浅色/深色下代码可读性。
+如果选择 `Mac Minimal`，强调色默认使用 CodeApex 品牌蓝 `#0A84FF`，不使用大面积蓝色背景。主题预览里可以展示一小段 Diff，用来验证浅色/深色下代码可读性。
 
 ### 9.6 模型配置
 
@@ -457,7 +457,7 @@ API Key 只允许脱敏展示，不在普通文本区、日志、截图说明或
 
 ### 9.8 个性化
 
-个性化页参考图 3，但只保留 CodeMax 已有的 Personal Profile、Memory Cockpit 和 Preference Distiller。
+个性化页参考图 3，但只保留 CodeApex 已有的 Personal Profile、Memory Cockpit 和 Preference Distiller。
 
 内容：
 
@@ -487,7 +487,7 @@ API Key 只允许脱敏展示，不在普通文本区、日志、截图说明或
 
 ### 9.9 技能
 
-技能页替代参考图中的插件入口，也替代设置侧栏中不属于 CodeMax 的集成项。
+技能页替代参考图中的插件入口，也替代设置侧栏中不属于 CodeApex 的集成项。
 
 内容：
 
@@ -516,7 +516,7 @@ API Key 只允许脱敏展示，不在普通文本区、日志、截图说明或
 
 ### 9.10 钩子
 
-钩子页参考图 4 的空状态结构，但文案改为 CodeMax 的生命周期 Hook。
+钩子页参考图 4 的空状态结构，但文案改为 CodeApex 的生命周期 Hook。
 
 内容：
 
@@ -541,11 +541,11 @@ Hook 扩权或执行命令必须二次确认。
 
 ### 9.11 Git
 
-Git 页参考图 6，但只保留 CodeMax 本地交付链路需要的项：
+Git 页参考图 6，但只保留 CodeApex 本地交付链路需要的项：
 
 ```text
 分支前缀
-默认：codemax/
+默认：codeapex/
 
 拉取请求合并方法
 合并 / 压缩
@@ -574,7 +574,7 @@ Git 页参考图 6，但只保留 CodeMax 本地交付链路需要的项：
 ```text
 选择项目
   D:
-  codemax
+  codeapex
   LYC
   C:
   面试题
@@ -592,7 +592,7 @@ Git 页参考图 6，但只保留 CodeMax 本地交付链路需要的项：
 
 ### 9.13 工作树
 
-工作树页展示 CodeMax 为任务创建的 worktree：
+工作树页展示 CodeApex 为任务创建的 worktree：
 
 ```text
 工作树根目录
@@ -635,7 +635,7 @@ Proof Pack 占用
   全部删除按钮
 ```
 
-CodeMax 的“对话”包括普通聊天和任务线程标题。删除前必须说明是否只删除归档索引，还是删除相关永久证据。默认不能删除 Proof Pack。
+CodeApex 的“对话”包括普通聊天和任务线程标题。删除前必须说明是否只删除归档索引，还是删除相关永久证据。默认不能删除 Proof Pack。
 
 ### 9.16 启动
 
@@ -643,7 +643,7 @@ CodeMax 的“对话”包括普通聊天和任务线程标题。删除前必须
 
 ```text
 启动动画
-  使用 CodeMax 启动动画
+  使用 CodeApex 启动动画
   动画文件状态
   静态图标降级
 
@@ -662,7 +662,7 @@ CodeMax 的“对话”包括普通聊天和任务线程标题。删除前必须
 关于页展示：
 
 ```text
-CodeMax 图标
+CodeApex 图标
 版本
 数据目录
 日志目录
@@ -670,7 +670,7 @@ CodeMax 图标
 开源许可
 ```
 
-图标使用 `D:\codemax\ico\CodeMax.png`。
+图标使用 `D:\codeapex\ico\CodeApex.png`。
 
 ## 10. 模型与思考强度
 
@@ -844,22 +844,22 @@ Thinking Strength
 启动动画文件由用户制作完成后放入：
 
 ```text
-apps/desktop/src/assets/splash/codemax-launch.webm
-apps/desktop/src/assets/splash/codemax-launch.mp4
-apps/desktop/src/assets/splash/codemax-poster.png
+apps/desktop/src/assets/splash/codeapex-launch.webm
+apps/desktop/src/assets/splash/codeapex-launch.mp4
+apps/desktop/src/assets/splash/codeapex-poster.png
 ```
 
 静态降级使用：
 
 ```text
-D:\codemax\ico\CodeMax.png
+D:\codeapex\ico\CodeApex.png
 ```
 
 启动页顺序：
 
 ```text
 0.0s - 0.2s  Mac Minimal 背景
-0.2s - 2.8s  CodeMax 启动动画
+0.2s - 2.8s  CodeApex 启动动画
 2.8s - 3.5s  启动自检
 3.5s+        首页淡入
 ```
@@ -1067,7 +1067,7 @@ thinking_strength:
 7. 设置页有独立思考强度页，使用拖动式 slider。
 8. 每个思考强度展示具体变化、好处、代价和适用场景。
 9. 每个强度有对应动效，减少动态效果时关闭动画。
-10. 启动动画资源存在时播放，不存在时使用 `CodeMax.png`。
+10. 启动动画资源存在时播放，不存在时使用 `CodeApex.png`。
 11. 所有新增文案支持中英文。
 12. 日志、Diff、Proof Pack 等内部细节不出现在首页默认态。
 

@@ -543,7 +543,7 @@ mod tests {
     use std::{fs, path::Path};
 
     fn temp_path(label: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("codemax-exec-{label}-{}", Uuid::new_v4()))
+        std::env::temp_dir().join(format!("codeapex-exec-{label}-{}", Uuid::new_v4()))
     }
 
     #[test]

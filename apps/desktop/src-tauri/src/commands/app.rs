@@ -23,7 +23,7 @@ pub struct HealthResponse {
 #[tauri::command]
 pub fn health() -> HealthResponse {
     HealthResponse {
-        service: "codemax-desktop",
+        service: "codeapex-desktop",
         status: "ok",
         version: env!("CARGO_PKG_VERSION"),
     }
@@ -555,7 +555,7 @@ mod tests {
     use uuid::Uuid;
 
     fn test_storage() -> (ManagedStorage, std::path::PathBuf) {
-        let root = std::env::temp_dir().join(format!("codemax-app-command-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-app-command-{}", Uuid::new_v4()));
         let store = SqliteStore::open_in_memory().expect("open sqlite");
         store.migrate().expect("migrate sqlite");
         let storage = ManagedStorage {

@@ -1,5 +1,5 @@
 {
-  "name": "codemax-agent-task-console",
+  "name": "codeapex-agent-task-console",
   "version": "0.0.0",
   "private": true,
   "description": "Local desktop command center for AI coding agent tasks.",
@@ -17,11 +17,11 @@
     "check:runtime-scripts": "node tests/scripts/verify-agent-python-resolution.mjs",
     "check:s11": "npm run check:runtime-scripts && node scripts/check-s11.mjs",
     "check:tauri": "cargo check --manifest-path apps/desktop/src-tauri/Cargo.toml",
-    "build:desktop": "npm --workspace @codemax/desktop run build",
-    "build:tauri:debug": "npm --workspace @codemax/desktop run tauri -- build --debug --no-bundle",
-    "dev:desktop": "npm --workspace @codemax/desktop run dev -- --host 127.0.0.1",
+    "build:desktop": "npm --workspace @codeapex/desktop run build",
+    "build:tauri:debug": "npm --workspace @codeapex/desktop run tauri -- build --debug --no-bundle",
+    "dev:desktop": "npm --workspace @codeapex/desktop run dev -- --host 127.0.0.1",
     "build:agent-runtime": "node scripts/build-agent-runtime.mjs",
-    "build:installer": "npm run build:agent-runtime && npm --workspace @codemax/desktop run tauri -- build --bundles nsis"
+    "build:installer": "npm run build:agent-runtime && npm --workspace @codeapex/desktop run tauri -- build --bundles nsis"
   },
   "workspaces": [
     "apps/*"

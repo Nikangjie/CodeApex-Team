@@ -1,9 +1,9 @@
-# CodeMax 最终上线执行版文档（四人并行）
+# CodeApex 最终上线执行版文档（四人并行）
 
 ## 1. 文档用途
 
 这份文档是给研发同事直接执行的版本呀。  
-默认前提是产品目标、上线范围和验收口径以 [final-launch-prd.md](/D:/codemax/docs/s12/final-launch-prd.md) 为准；本文档只负责把它翻译成可分工、可排期、可联调、可验收的执行清单哦。
+默认前提是产品目标、上线范围和验收口径以 [final-launch-prd.md](/D:/codeapex/docs/s12/final-launch-prd.md) 为准；本文档只负责把它翻译成可分工、可排期、可联调、可验收的执行清单哦。
 
 ---
 
@@ -47,9 +47,9 @@
 
 ### A-3 重点文件
 
-1. [NewTaskDialog.tsx](/D:/codemax/apps/desktop/src/features/tasks/NewTaskDialog.tsx)
-2. [TaskOverviewPage.tsx](/D:/codemax/apps/desktop/src/features/tasks/TaskOverviewPage.tsx)
-3. [taskFixtures.ts](/D:/codemax/apps/desktop/src/features/tasks/taskFixtures.ts)
+1. [NewTaskDialog.tsx](/D:/codeapex/apps/desktop/src/features/tasks/NewTaskDialog.tsx)
+2. [TaskOverviewPage.tsx](/D:/codeapex/apps/desktop/src/features/tasks/TaskOverviewPage.tsx)
+3. [taskFixtures.ts](/D:/codeapex/apps/desktop/src/features/tasks/taskFixtures.ts)
 4. `apps/desktop/src/features/tasks/*`
 
 ### A-4 边界说明
@@ -144,7 +144,7 @@
 | D-03 | Memory Cockpit | P0 | memory API/service | 记忆管理页 | 用户可查看、编辑、删除长期记忆 | 1 天 |
 | D-04 | 应用启动自检与异常提示 | P0 | Tauri 启动流程 | 启动自检逻辑 | 缺配置、路径异常、Agent 未拉起时有可读提示 | 0.5 天 |
 | D-05 | 国际化与主题收尾 | P1 | 现有 i18n/theme 基础 | i18n 与主题收口 | 不留硬编码关键文案，支持中英文、深浅/紧凑模式 | 0.5 天 |
-| D-06 | 品牌图标与安装资源统一 | P0 | `ico/CodeMax.png` | 正式图标资源 | 安装包、窗口、任务栏统一图标 | 0.5 天 |
+| D-06 | 品牌图标与安装资源统一 | P0 | `ico/CodeApex.png` | 正式图标资源 | 安装包、窗口、任务栏统一图标 | 0.5 天 |
 | D-07 | Tauri 打包与安装器校验 | P0 | 全模块联通 | 安装包产物 | 可构建 Windows 安装包并成功安装 | 1 天 |
 | D-08 | 最终 smoke 验证与交付说明 | P0 | A/B/C 完成联调 | 验收报告与上线说明 | 按最终验证清单完整跑通 | 1 天 |
 
@@ -248,7 +248,7 @@
 
 ### 10.3 上线前总验收
 
-必须严格按 [final-launch-prd.md](/D:/codemax/docs/s12/final-launch-prd.md) 中“最终验证清单”执行呀，尤其是：
+必须严格按 [final-launch-prd.md](/D:/codeapex/docs/s12/final-launch-prd.md) 中“最终验证清单”执行呀，尤其是：
 
 1. 自动化验证。
 2. 手工主链 smoke。

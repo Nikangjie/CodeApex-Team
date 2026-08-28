@@ -2,7 +2,7 @@
 
 ## 1. 背景
 
-Codemax 桌面端当前采用 Tauri v2 + React + TypeScript + Vite 架构，默认 UI 风格为简约工作台。用户确认希望升级 React 19，并将 `liquid-glass-react` 作为一个可切换的 UI 风格接入，而不是替换默认体验。
+CodeApex 桌面端当前采用 Tauri v2 + React + TypeScript + Vite 架构，默认 UI 风格为简约工作台。用户确认希望升级 React 19，并将 `liquid-glass-react` 作为一个可切换的 UI 风格接入，而不是替换默认体验。
 
 本设计选择视觉预览中的 B 方案：局部 Liquid Glass。目标是在保持工程工作台清晰、可读、低干扰的前提下，为关键浮层和输入控件增加更有质感的玻璃效果。
 

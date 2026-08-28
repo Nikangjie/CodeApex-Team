@@ -57,9 +57,9 @@ impl Default for AgentServiceConfig {
 impl AgentServiceConfig {
     pub fn with_resource_dir(mut self, resource_dir: impl AsRef<Path>) -> Self {
         let executable = resource_dir.as_ref().join("agent").join(if cfg!(windows) {
-            "codemax-agent.exe"
+            "codeapex-agent.exe"
         } else {
-            "codemax-agent"
+            "codeapex-agent"
         });
         if executable.is_file() {
             self.agent_dir = executable
@@ -305,7 +305,7 @@ impl AgentService {
         let pid = self.current_pid()?;
         let running = health
             .as_ref()
-            .is_some_and(|health| health.status == "ok" && health.service == "codemax-agent");
+            .is_some_and(|health| health.status == "ok" && health.service == "codeapex-agent");
 
         Ok(AgentServiceStatus {
             running,
@@ -624,7 +624,7 @@ mod tests {
 
     #[test]
     fn app_data_defaults_fill_agent_storage_paths() {
-        let root = PathBuf::from("D:/codemax/app-data");
+        let root = PathBuf::from("D:/codeapex/app-data");
         let config = AgentServiceConfig::default().with_app_data_defaults(&root);
 
         assert_eq!(
@@ -700,13 +700,13 @@ mod tests {
     #[test]
     fn packaged_agent_executable_is_preferred_when_present() {
         let root =
-            std::env::temp_dir().join(format!("codemax-agent-resource-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("codeapex-agent-resource-{}", uuid::Uuid::new_v4()));
         let agent_root = root.join("agent");
         std::fs::create_dir_all(&agent_root).expect("create resource agent directory");
         let executable = agent_root.join(if cfg!(windows) {
-            "codemax-agent.exe"
+            "codeapex-agent.exe"
         } else {
-            "codemax-agent"
+            "codeapex-agent"
         });
         std::fs::write(&executable, b"fixture").expect("create packaged agent fixture");
 

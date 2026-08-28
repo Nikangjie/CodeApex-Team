@@ -29,7 +29,7 @@ function resolverOptions(entries) {
   };
 }
 
-const windowsRoot = 'C:\\codemax\\agent-resolution';
+const windowsRoot = 'C:\\codeapex\\agent-resolution';
 const windowsVenvPython = path.win32.join(windowsRoot, 'agent', '.venv', 'Scripts', 'python.exe');
 const windowsOverridePython = path.win32.join(windowsRoot, 'tools', 'python.exe');
 const windowsDirectoryOverride = path.win32.join(windowsRoot, 'tools', 'python-directory');
@@ -67,7 +67,7 @@ assert.deepEqual(
   { command: windowsVenvPython, source: 'project_venv' },
 );
 
-const posixRoot = '/workspace/codemax';
+const posixRoot = '/workspace/codeapex';
 const posixVenvPython = path.posix.join(posixRoot, 'agent', '.venv', 'bin', 'python');
 const executablePosixOptions = resolverOptions(new Map([[posixVenvPython, file(0o755)]]));
 const nonExecutablePosixOptions = resolverOptions(new Map([[posixVenvPython, file(0o644)]]));
@@ -228,7 +228,7 @@ function runS11WithResult(result) {
   const diagnostics = [];
   const exitCodes = [];
   const context = {
-    root: '/workspace/codemax',
+    root: '/workspace/codeapex',
     spawnSync: () => result,
     console: {
       log: () => {},
@@ -244,7 +244,7 @@ function runS11WithResult(result) {
   runInNewContext(`${runFunctionSource}\nglobalThis.run = run;`, context);
   assert.throws(
     () => context.run(confidentialPythonCommand, ['-m', 'pytest'], {
-      cwd: '/workspace/codemax/agent',
+      cwd: '/workspace/codeapex/agent',
       commandLabel: 'Agent Python',
       logCommand: false,
     }),

@@ -1,8 +1,8 @@
-# CodeMax A/B/C/D 全线完善实施计划
+# CodeApex A/B/C/D 全线完善实施计划
 
-> 目标：按风险优先的纵向闭环完成 A、B、C、D 四条任务线，使 CodeMax 从部分骨架收口为可安装、可恢复、可审计的真实桌面编程智能体。
+> 目标：按风险优先的纵向闭环完成 A、B、C、D 四条任务线，使 CodeApex 从部分骨架收口为可安装、可恢复、可审计的真实桌面编程智能体。
 
-**设计依据：** `docs/superpowers/specs/2026-07-10-codemax-abcd-completion-design.md`
+**设计依据：** `docs/superpowers/specs/2026-07-10-codeapex-abcd-completion-design.md`
 
 **技术栈：** React 18、TypeScript、Zustand、Tauri 2、Rust、rusqlite、Python 3.11、FastAPI、LangGraph、OpenAI-compatible API、Playwright。
 
@@ -730,7 +730,7 @@ npm run check:s11
 
 **步骤：**
 
-1. 从 `ico/CodeMax.png` 生成 Windows/Tauri 所需尺寸。
+1. 从 `ico/CodeApex.png` 生成 Windows/Tauri 所需尺寸。
 2. 窗口、任务栏、MSI 和 NSIS 使用同一品牌源。
 3. 启动自检覆盖数据库、存储、模型、Agent 和资源。
 4. 减少动态效果或动画缺失时使用静态图标。

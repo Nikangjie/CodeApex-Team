@@ -1,3 +1,3 @@
 fn main() {
-    codemax_desktop_lib::run();
+    codeapex_desktop_lib::run();
 }

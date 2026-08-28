@@ -1368,7 +1368,7 @@ mod tests {
 
     #[test]
     fn path_starts_with_allows_nested_worktree_paths() {
-        let root = PathBuf::from("D:/codemax/worktrees/task-001");
+        let root = PathBuf::from("D:/codeapex/worktrees/task-001");
         let child = root.join("src");
 
         assert!(path_starts_with(&child, &root));
@@ -1377,15 +1377,15 @@ mod tests {
 
     #[test]
     fn path_starts_with_rejects_sibling_prefixes() {
-        let root = PathBuf::from("D:/codemax/worktrees/task-001");
-        let sibling = PathBuf::from("D:/codemax/worktrees/task-001-other");
+        let root = PathBuf::from("D:/codeapex/worktrees/task-001");
+        let sibling = PathBuf::from("D:/codeapex/worktrees/task-001-other");
 
         assert!(!path_starts_with(&sibling, &root));
     }
 
     #[test]
     fn reads_plain_log_pages_by_byte_offset() {
-        let root = std::env::temp_dir().join(format!("codemax-log-page-{}", uuid::Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-log-page-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&root).expect("create temp dir");
         let path = root.join("run.stdout.log");
         std::fs::write(&path, "0123456789").expect("write log");
@@ -1411,7 +1411,7 @@ mod tests {
 
     fn safety_storage() -> (ManagedStorage, TaskRecord, CommandPathGuard, CommandRequest) {
         let root =
-            std::env::temp_dir().join(format!("codemax-safety-test-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("codeapex-safety-test-{}", uuid::Uuid::new_v4()));
         let worktree = root.join("worktrees").join("task-001");
         std::fs::create_dir_all(&worktree).expect("create worktree");
 
@@ -1485,7 +1485,7 @@ mod tests {
     fn stored_secret_redactor_masks_saved_model_keys() {
         let (storage, root) = {
             let root = std::env::temp_dir().join(format!(
-                "codemax-command-redaction-{}",
+                "codeapex-command-redaction-{}",
                 uuid::Uuid::new_v4()
             ));
             let store = SqliteStore::open_in_memory().expect("open sqlite");
@@ -1506,7 +1506,7 @@ mod tests {
                 id: "model-default",
                 provider: "openai-compatible",
                 base_url: "",
-                model_name: "codemax-test",
+                model_name: "codeapex-test",
                 api_key_secret_ref: Some(&secret_ref),
             })
             .expect("save model config");

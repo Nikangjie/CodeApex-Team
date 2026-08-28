@@ -160,7 +160,7 @@ npm run check:frontend
 Expected result:
 
 ```text
-Error: ENOENT: no such file or directory, open 'D:\codemax\apps\desktop\src\components\ui\GlassSurface.tsx'
+Error: ENOENT: no such file or directory, open 'D:\codeapex\apps\desktop\src\components\ui\GlassSurface.tsx'
 ```
 
 The exact Windows path may vary, but the failure must be caused by the missing `GlassSurface.tsx` file or missing React 19/glass contract, not by JavaScript syntax.
@@ -185,8 +185,8 @@ git commit -m "test: cover liquid glass theme contract"
 Run:
 
 ```bash
-npm install react@^19.0.0 react-dom@^19.0.0 liquid-glass-react --workspace @codemax/desktop
-npm pkg set "dependencies.react=^19.0.0" "dependencies.react-dom=^19.0.0" --workspace @codemax/desktop
+npm install react@^19.0.0 react-dom@^19.0.0 liquid-glass-react --workspace @codeapex/desktop
+npm pkg set "dependencies.react=^19.0.0" "dependencies.react-dom=^19.0.0" --workspace @codeapex/desktop
 ```
 
 Expected package changes in `apps/desktop/package.json`:
@@ -215,8 +215,8 @@ Expected package changes in `apps/desktop/package.json`:
 Run:
 
 ```bash
-npm install -D @types/react@^19.0.0 @types/react-dom@^19.0.0 --workspace @codemax/desktop
-npm pkg set "devDependencies.@types/react=^19.0.0" "devDependencies.@types/react-dom=^19.0.0" --workspace @codemax/desktop
+npm install -D @types/react@^19.0.0 @types/react-dom@^19.0.0 --workspace @codeapex/desktop
+npm pkg set "devDependencies.@types/react=^19.0.0" "devDependencies.@types/react-dom=^19.0.0" --workspace @codeapex/desktop
 ```
 
 Expected package changes in `apps/desktop/package.json`:
@@ -247,7 +247,7 @@ npm run check:frontend
 Expected result:
 
 ```text
-Error: ENOENT: no such file or directory, open 'D:\codemax\apps\desktop\src\components\ui\GlassSurface.tsx'
+Error: ENOENT: no such file or directory, open 'D:\codeapex\apps\desktop\src\components\ui\GlassSurface.tsx'
 ```
 
 Dependency assertions should now pass; the test should fail because the wrapper and theme code are not implemented yet.
@@ -349,7 +349,7 @@ npm run check:frontend
 Expected result:
 
 ```text
-Error: ENOENT: no such file or directory, open 'D:\codemax\apps\desktop\src\components\ui\GlassSurface.tsx'
+Error: ENOENT: no such file or directory, open 'D:\codeapex\apps\desktop\src\components\ui\GlassSurface.tsx'
 ```
 
 Theme and i18n assertions should now pass; the remaining expected failure is the missing wrapper component and usage.
@@ -482,7 +482,7 @@ export function GlassSurface({
 Run:
 
 ```bash
-npm --workspace @codemax/desktop run build
+npm --workspace @codeapex/desktop run build
 ```
 
 Expected result at this step if the wrapper types compile:

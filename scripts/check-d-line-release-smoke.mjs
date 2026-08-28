@@ -43,9 +43,9 @@ const commands = [
 if (runPackage) {
   commands.push({
     id: 'windows_installer_bundle',
-    display: 'npm --workspace @codemax/desktop run tauri:build',
+    display: 'npm --workspace @codeapex/desktop run tauri:build',
     command: 'npm',
-    args: ['--workspace', '@codemax/desktop', 'run', 'tauri:build'],
+    args: ['--workspace', '@codeapex/desktop', 'run', 'tauri:build'],
   });
 }
 
@@ -179,7 +179,7 @@ function collectPackagingArtifacts() {
   addIfExists(
     candidates,
     'debug_executable',
-    path.join(root, 'apps', 'desktop', 'src-tauri', 'target', 'debug', 'codemax-desktop.exe'),
+    path.join(root, 'apps', 'desktop', 'src-tauri', 'target', 'debug', 'codeapex-desktop.exe'),
     'runtime',
   );
   addIfExists(

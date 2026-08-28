@@ -706,8 +706,8 @@ def edit_target_path(state: AgentState) -> Path:
 
 def edit_summary(state: AgentState) -> str:
     if state.repair_round > 0:
-        return f"Generated Codemax repair plan for validation round {state.repair_round}."
-    return "Generated Codemax task edit plan inside the worktree."
+        return f"Generated CodeApex repair plan for validation round {state.repair_round}."
+    return "Generated CodeApex task edit plan inside the worktree."
 
 
 def validation_reason(state: AgentState) -> str:
@@ -736,7 +736,7 @@ def render_edit_plan(state: AgentState) -> str:
         )
 
     return (
-        "# Codemax Agent Edit Plan\n\n"
+        "# CodeApex Agent Edit Plan\n\n"
         f"Task: {state.title}\n\n"
         f"Task ID: {state.task_id}\n\n"
         f"Description: {state.description or 'No description provided.'}\n\n"

@@ -124,6 +124,6 @@ def test_s11_agent_repairs_demo_repo_until_validation_passes(tmp_path: Path) -> 
 
 
 if __name__ == "__main__":
-    with tempfile.TemporaryDirectory(prefix="codemax-s11-agent-") as root:
+    with tempfile.TemporaryDirectory(prefix="codeapex-s11-agent-") as root:
         test_s11_agent_repairs_demo_repo_until_validation_passes(Path(root))
     print("S11 Agent acceptance passed")

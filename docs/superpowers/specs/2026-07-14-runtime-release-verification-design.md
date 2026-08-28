@@ -7,7 +7,7 @@
 
 当前发布验证链存在两个环境耦合问题：
 
-1. `scripts/build-agent-runtime.mjs` 固定调用 PATH 中的 `python`。当前解析到的解释器缺少 `PyInstaller`，导致 `output/runtime/agent/codemax-agent.exe` 无法生成，并进一步阻断 Tauri 的资源编译、Rust 测试和安装包 smoke。
+1. `scripts/build-agent-runtime.mjs` 固定调用 PATH 中的 `python`。当前解析到的解释器缺少 `PyInstaller`，导致 `output/runtime/agent/codeapex-agent.exe` 无法生成，并进一步阻断 Tauri 的资源编译、Rust 测试和安装包 smoke。
 2. `scripts/check-s11.mjs` 固定调用 PATH 中的 `python`，没有使用项目 Agent 的虚拟环境，导致即使 `agent/.venv` 中具备 pytest，S11 验收脚本仍以 `ModuleNotFoundError: pytest` 失败。
 
 本批次的目标是消除这两个解释器选择的隐式环境依赖，使发布验证先能够抵达真实的 runtime、Rust/Tauri 和 S11 测试阶段。
@@ -103,7 +103,7 @@ npm run check:d-line-release
 
 预期：
 
-1. 若项目 venv 含 PyInstaller，runtime 写入 `output/runtime/agent/codemax-agent.exe`；
+1. 若项目 venv 含 PyInstaller，runtime 写入 `output/runtime/agent/codeapex-agent.exe`；
 2. 若不含 PyInstaller，构建失败信息只记录所选解释器的 source 和安装命令，不泄露解释器绝对路径；
 3. S11 不再因系统 Python 缺少 pytest 而失败；
 4. 后续 Rust/Tauri 失败（如有）应来自真实编译或测试，而不是缺失 runtime 资源。

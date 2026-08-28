@@ -1,12 +1,12 @@
 [package]
-name = "codemax-desktop"
+name = "codeapex-desktop"
 version = "0.0.0"
-description = "Tauri desktop shell and local backend for Codemax Agent Task Console."
-authors = ["Codemax"]
+description = "Tauri desktop shell and local backend for CodeApex Agent Task Console."
+authors = ["CodeApex"]
 edition = "2021"
 
 [lib]
-name = "codemax_desktop_lib"
+name = "codeapex_desktop_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

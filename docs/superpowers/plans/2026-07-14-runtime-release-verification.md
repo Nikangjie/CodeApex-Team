@@ -36,7 +36,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { resolveAgentPython } from '../../scripts/lib/agent-python.mjs';
 
-const root = mkdtempSync(path.join(os.tmpdir(), 'codemax-agent-python-'));
+const root = mkdtempSync(path.join(os.tmpdir(), 'codeapex-agent-python-'));
 const windowsPython = path.join(root, 'agent', '.venv', 'Scripts', 'python.exe');
 const unixPython = path.join(root, 'agent', '.venv', 'bin', 'python');
 const overridePython = path.join(root, 'tools', 'python.exe');
@@ -285,7 +285,7 @@ Run:
 
 ```powershell
 npm run build:agent-runtime
-Test-Path '<repo-root>/output/runtime/agent/codemax-agent.exe'
+Test-Path '<repo-root>/output/runtime/agent/codeapex-agent.exe'
 ```
 
 Expected: build success and `True`.
@@ -370,7 +370,7 @@ git commit -m "fix: run s11 acceptance with agent environment"
 
 **Files:**
 - No source files required unless a newly exposed failure is in scope.
-- Generated only: `output/runtime/agent/codemax-agent.exe`, `output/release-smoke/latest/*`
+- Generated only: `output/runtime/agent/codeapex-agent.exe`, `output/release-smoke/latest/*`
 
 - [ ] **Step 1: Run targeted checks**
 

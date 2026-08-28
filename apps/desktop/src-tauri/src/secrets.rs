@@ -5,7 +5,8 @@ use std::{
 
 use thiserror::Error;
 
-const SECRET_REF_PREFIX: &str = "secret://codemax/model-config/";
+const SECRET_REF_PREFIX: &str = "secret://codeapex/model-config/";
+const LEGACY_SECRET_REF_PREFIX: &str = "secret://codemax/model-config/";
 
 #[derive(Debug, Error)]
 pub enum SecretStoreError {
@@ -94,6 +95,7 @@ fn secret_ref(config_id: &str) -> String {
 fn config_id_from_secret_ref(secret_ref: &str) -> SecretStoreResult<&str> {
     let config_id = secret_ref
         .strip_prefix(SECRET_REF_PREFIX)
+        .or_else(|| secret_ref.strip_prefix(LEGACY_SECRET_REF_PREFIX))
         .ok_or(SecretStoreError::InvalidSecretRef)?;
     validate_config_id(config_id)
 }
@@ -225,7 +227,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn model_secret_round_trips_without_plaintext_file_content() {
-        let root = std::env::temp_dir().join(format!("codemax-secret-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-secret-{}", Uuid::new_v4()));
         let store = SecretStore::new(&root);
         let secret = "sk-test-secret-value";
 
@@ -247,18 +249,27 @@ mod tests {
 
     #[test]
     fn rejects_secret_refs_outside_model_config_scope() {
-        let root = std::env::temp_dir().join(format!("codemax-secret-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-secret-{}", Uuid::new_v4()));
         let store = SecretStore::new(&root);
 
         assert!(store
-            .read_secret_ref("secret://codemax/other/model-default")
+            .read_secret_ref("secret://codeapex/other/model-default")
             .is_err());
+    }
+
+    #[test]
+    fn accepts_legacy_model_config_secret_refs_for_upgrade_compatibility() {
+        assert_eq!(
+            config_id_from_secret_ref("secret://codemax/model-config/model-default")
+                .expect("legacy model config reference"),
+            "model-default"
+        );
     }
 
     #[cfg(not(windows))]
     #[test]
     fn non_windows_secret_storage_fails_closed() {
-        let root = std::env::temp_dir().join(format!("codemax-secret-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-secret-{}", Uuid::new_v4()));
         let store = SecretStore::new(&root);
 
         assert!(store.put_model_api_key("model-default", "sk-test").is_err());

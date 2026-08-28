@@ -72,7 +72,7 @@ Expose `ping` alongside `health`.
 
 - [x] **Step 2: Add frontend event push**
 
-Expose `emit_app_ready` and emit `codemax://app-ready`.
+Expose `emit_app_ready` and emit `codeapex://app-ready`.
 
 - [x] **Step 3: Add Windows icon placeholder**
 

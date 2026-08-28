@@ -1,4 +1,4 @@
-﻿# CodeMax V3 Autonomous Tool Loop Implementation Plan
+﻿# CodeApex V3 Autonomous Tool Loop Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -72,7 +72,7 @@ def test_legacy_v2_state_uses_full_legacy_recovery(monkeypatch, tmp_path) -> Non
 
 - [ ] **Step 2: Run the tests and verify they fail**
 
-Run from `D:\codemax\agent`:
+Run from `D:\codeapex\agent`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/test_autonomous_agent_loop.py -q
@@ -624,9 +624,9 @@ async fn v3_cycle_marks_needs_intervention_at_tool_step_limit() { ... }
 
 ```powershell
 cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml v3_ -- --nocapture
-Set-Location D:\codemax\agent
+Set-Location D:\codeapex\agent
 .\.venv\Scripts\python.exe -m pytest tests/test_autonomous_agent_loop.py tests/test_tool_runtime_protocol.py -q
-Set-Location D:\codemax
+Set-Location D:\codeapex
 node tests/contracts/verify-ipc-contract.mjs
 ```
 
@@ -679,9 +679,9 @@ fn s11_v3_acceptance_records_search_edit_validation_and_delivery_evidence() {
 - [ ] **Step 3: Run the tests and verify they fail before compatibility implementation is complete**
 
 ```powershell
-Set-Location D:\codemax\agent
+Set-Location D:\codeapex\agent
 .\.venv\Scripts\python.exe -m pytest tests/test_autonomous_agent_loop.py -q
-Set-Location D:\codemax
+Set-Location D:\codeapex
 cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml s11_v3_acceptance_records_search_edit_validation_and_delivery_evidence -- --nocapture
 ```
 
@@ -696,9 +696,9 @@ Expected: the new assertions fail until legacy dispatch and V3 auditing are full
 - [ ] **Step 5: Run the full regression suite**
 
 ```powershell
-Set-Location D:\codemax\agent
+Set-Location D:\codeapex\agent
 .\.venv\Scripts\python.exe -m pytest tests -q
-Set-Location D:\codemax
+Set-Location D:\codeapex
 cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
 npm run check
 npm run check:a-line
@@ -747,8 +747,8 @@ def test_slow_v3_model_turn_does_not_hold_global_task_lock(client, blocking_gate
 - [ ] **Step 2: Confirm the new tests fail**
 
 ```powershell
-Set-Location D:\codemax\.worktrees\codex-v3-autonomous-tool-loop\agent
-D:\codemax\agent\.venv\Scripts\python.exe -m pytest tests/test_tool_runtime_protocol.py tests/test_autonomous_agent_loop.py -q
+Set-Location D:\codeapex\.worktrees\codex-v3-autonomous-tool-loop\agent
+D:\codeapex\agent\.venv\Scripts\python.exe -m pytest tests/test_tool_runtime_protocol.py tests/test_autonomous_agent_loop.py -q
 ```
 
 Expected: failures demonstrate the prior mixed version routing, `200 accepted` conflict path, scheduler-before-save ordering, loose JSON request values, or global-lock model call.
@@ -795,8 +795,8 @@ Acquire the scheduler slot only after a V3 task successfully reaches a model tur
 - [ ] **Step 7: Run verification and commit**
 
 ```powershell
-D:\codemax\agent\.venv\Scripts\python.exe -m pytest tests/test_tool_runtime_protocol.py tests/test_autonomous_agent_loop.py -q
-D:\codemax\agent\.venv\Scripts\python.exe -m pytest tests -q
+D:\codeapex\agent\.venv\Scripts\python.exe -m pytest tests/test_tool_runtime_protocol.py tests/test_autonomous_agent_loop.py -q
+D:\codeapex\agent\.venv\Scripts\python.exe -m pytest tests -q
 git diff --check
 git add agent/app/api/tasks.py agent/app/graph/state.py agent/app/graph/checkpoint.py agent/tests/test_tool_runtime_protocol.py agent/tests/test_autonomous_agent_loop.py
 git commit -m "fix(agent): harden v3 callback boundaries"

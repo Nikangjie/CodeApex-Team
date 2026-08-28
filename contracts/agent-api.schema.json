@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://codemax.local/contracts/agent-api.schema.json",
-  "title": "Codemax Agent HTTP API Contract",
+  "$id": "https://codeapex.local/contracts/agent-api.schema.json",
+  "title": "CodeApex Agent HTTP API Contract",
   "type": "object",
   "properties": {
     "baseUrl": {
@@ -278,7 +278,7 @@
       "type": "object",
       "properties": {
         "service": {
-          "const": "codemax-agent"
+          "const": "codeapex-agent"
         },
         "status": {
           "const": "ok"

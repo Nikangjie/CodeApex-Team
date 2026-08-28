@@ -264,7 +264,7 @@ mod tests {
     use std::{fs, path::Path, process::Command};
 
     fn temp_path(label: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("codemax-{label}-{}", uuid::Uuid::new_v4()))
+        std::env::temp_dir().join(format!("codeapex-{label}-{}", uuid::Uuid::new_v4()))
     }
 
     fn run_test_git(path: &Path, args: &[&str]) {
@@ -287,8 +287,8 @@ mod tests {
         fs::create_dir_all(&path).expect("create temp repository directory");
 
         run_test_git(&path, &["init"]);
-        run_test_git(&path, &["config", "user.email", "codemax@example.test"]);
-        run_test_git(&path, &["config", "user.name", "Codemax Test"]);
+        run_test_git(&path, &["config", "user.email", "codeapex@example.test"]);
+        run_test_git(&path, &["config", "user.name", "CodeApex Test"]);
         fs::write(path.join("fixture.txt"), "before").expect("write fixture");
         run_test_git(&path, &["add", "."]);
         run_test_git(&path, &["commit", "-m", "initial fixture"]);
@@ -307,7 +307,7 @@ mod tests {
     #[test]
     fn git_error_maps_existing_worktree_path_to_clear_code() {
         let error = worktree_git_error(GitError::WorktreePathExists(PathBuf::from(
-            "D:/codemax/app-data/worktrees/task-001",
+            "D:/codeapex/app-data/worktrees/task-001",
         )));
 
         assert_eq!(error.code, "worktree.pathAlreadyExists");

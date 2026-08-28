@@ -4,9 +4,9 @@
 
 ## 候选 crate
 
-- `codemax-core`：任务状态、错误类型、DTO。
-- `codemax-git`：仓库校验、worktree、diff、merge。
-- `codemax-exec`：命令执行、日志捕获、取消。
-- `codemax-storage`：SQLite 访问、产物索引、清理策略。
-- `codemax-safety`：风险扫描、审批门禁、路径越权检查。
+- `codeapex-core`：任务状态、错误类型、DTO。
+- `codeapex-git`：仓库校验、worktree、diff、merge。
+- `codeapex-exec`：命令执行、日志捕获、取消。
+- `codeapex-storage`：SQLite 访问、产物索引、清理策略。
+- `codeapex-safety`：风险扫描、审批门禁、路径越权检查。
 

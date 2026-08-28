@@ -1,4 +1,4 @@
-# CodeMax Agent 规格书
+# CodeApex Agent 规格书
 
 > 面向开发者的技术规范，定义状态机、事件契约、Quality Gate、错误学习等核心机制。
 

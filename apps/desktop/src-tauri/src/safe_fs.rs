@@ -309,7 +309,7 @@ mod platform {
     pub(super) fn assert_target_locked(root: &Path, relative: &Path) -> io::Result<()> {
         let (_locks, file) = open_existing_file_chain(root, relative)?;
         let target = root.join(relative);
-        let moved = root.join("codemax-target-replacement-test");
+        let moved = root.join("codeapex-target-replacement-test");
         let result = fs::rename(&target, &moved);
         drop(file);
         if result.is_ok() {
@@ -327,7 +327,7 @@ mod platform {
     pub(super) fn assert_parent_locked(root: &Path, relative: &Path) -> io::Result<()> {
         let locks = lock_parent_chain(root, relative)?;
         let parent = root.join(relative.parent().unwrap_or_else(|| Path::new("")));
-        let moved = root.join("codemax-parent-replacement-test");
+        let moved = root.join("codeapex-parent-replacement-test");
         let result = fs::rename(&parent, &moved);
         drop(locks);
         if result.is_ok() {
@@ -609,7 +609,7 @@ mod tests {
         struct TempDir(PathBuf);
         impl TempDir {
             fn new() -> Self {
-                let path = std::env::temp_dir().join(format!("codemax-safe-fs-{}", Uuid::new_v4()));
+                let path = std::env::temp_dir().join(format!("codeapex-safe-fs-{}", Uuid::new_v4()));
                 fs::create_dir(&path).unwrap();
                 Self(path)
             }

@@ -742,7 +742,7 @@ mod tests {
             task_id: "task-001".to_string(),
             purpose: "validation".to_string(),
             command: "npm test".to_string(),
-            cwd: "D:/codemax".to_string(),
+            cwd: "D:/codeapex".to_string(),
             status: status.to_string(),
             stdout_path: None,
             stderr_path: None,
@@ -775,11 +775,11 @@ mod tests {
         let mut first_run = command_run("failed", Some(1));
         first_run.id = "run-1".to_string();
         first_run.command = "cargo test".to_string();
-        first_run.cwd = "D:/codemax".to_string();
+        first_run.cwd = "D:/codeapex".to_string();
         let mut retry_run = command_run("passed", Some(0));
         retry_run.id = "run-2".to_string();
         retry_run.command = "cargo test".to_string();
-        retry_run.cwd = "D:/codemax".to_string();
+        retry_run.cwd = "D:/codeapex".to_string();
 
         let runs = [first_run, retry_run];
         let latest = latest_validation_runs(&runs);
@@ -801,7 +801,7 @@ mod tests {
     }
 
     fn temp_path(label: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("codemax-merge-command-{label}-{}", Uuid::new_v4()))
+        std::env::temp_dir().join(format!("codeapex-merge-command-{label}-{}", Uuid::new_v4()))
     }
 
     fn run_test_git(path: &Path, args: &[&str]) {
@@ -824,8 +824,8 @@ mod tests {
         fs::create_dir_all(&path).expect("create temp repository directory");
 
         run_test_git(&path, &["init"]);
-        run_test_git(&path, &["config", "user.email", "codemax@example.test"]);
-        run_test_git(&path, &["config", "user.name", "Codemax Test"]);
+        run_test_git(&path, &["config", "user.email", "codeapex@example.test"]);
+        run_test_git(&path, &["config", "user.name", "CodeApex Test"]);
         fs::write(path.join("modified.txt"), "before").expect("write fixture file");
         run_test_git(&path, &["add", "."]);
         run_test_git(&path, &["commit", "-m", "initial fixture"]);

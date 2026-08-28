@@ -1557,7 +1557,7 @@ mod tests {
             },
             "validationRequest": {
                 "command": "cargo test",
-                "cwd": "D:/codemax/.worktrees/task-repair-events"
+                "cwd": "D:/codeapex/.worktrees/task-repair-events"
             },
             "editPlan": {
                 "edits": [{
@@ -1694,7 +1694,7 @@ mod tests {
         seed_task_with_worktree(
             storage,
             task_id,
-            Path::new("D:/codemax/.worktrees/task-stage-events"),
+            Path::new("D:/codeapex/.worktrees/task-stage-events"),
         );
     }
 
@@ -1710,7 +1710,7 @@ mod tests {
                 status: "queued",
                 repository_path: workspace_text.as_ref(),
                 worktree_path: Some(workspace_text.as_ref()),
-                branch_name: Some("codemax/task-stage-events"),
+                branch_name: Some("codeapex/task-stage-events"),
                 target_branch: "main",
                 workspace_kind: "git_worktree",
                 source_path: workspace_text.as_ref(),
@@ -1730,7 +1730,7 @@ mod tests {
     }
 
     fn temp_path(label: &str) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("codemax-agent-{label}-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("codeapex-agent-{label}-{}", Uuid::new_v4()));
         fs::create_dir_all(&root).expect("create temp root");
         root
     }

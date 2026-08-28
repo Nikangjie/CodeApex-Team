@@ -2,7 +2,7 @@
 
 > 交付人：Codex
 > 范围：成员C（交付审查、门禁、评分、证据、Rules/Hooks、Model Arena）
-> 项目：CodeMax 本地桌面端编程智能体工作台
+> 项目：CodeApex 本地桌面端编程智能体工作台
 
 ## 1. 本次目标
 

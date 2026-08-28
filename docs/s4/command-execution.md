@@ -8,7 +8,7 @@ S4 第一阶段落地本地命令执行和日志捕获能力，服务后续验�
 
 - `CommandExecutor` 基于 `tokio::process` 异步执行命令。
 - 命令请求包含 `taskId`、`runId`、`command`、`cwd`、`env`、`timeoutMs`。
-- stdout/stderr 分流捕获，并通过 `codemax://command-output` 增量推送。
+- stdout/stderr 分流捕获，并通过 `codeapex://command-output` 增量推送。
 - stdout/stderr 原始日志写入 `app-data/tasks/<taskId>/logs/`，SQLite 只保存路径。
 - 支持超时终止和 `cancel_task_command` 主动取消。
 - 执行结束后写入 `command_runs`，记录状态、退出码、耗时和日志路径。
@@ -68,8 +68,8 @@ cleanupExpiredTaskLogs();
 
 实时日志事件：
 
-- `codemax://command-output`
-- `codemax://command-finished`
+- `codeapex://command-output`
+- `codeapex://command-finished`
 
 ## 存储原则
 

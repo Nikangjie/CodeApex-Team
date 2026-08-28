@@ -1,7 +1,7 @@
 [project]
-name = "codemax-agent"
+name = "codeapex-agent"
 version = "0.0.0"
-description = "Python Agent engine for Codemax Agent Task Console."
+description = "Python Agent engine for CodeApex Agent Task Console."
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115.0",
@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-codemax-agent = "app.main:main"
+codeapex-agent = "app.main:main"
 
 [project.optional-dependencies]
 dev = [

@@ -54,7 +54,7 @@ for (const marker of [
   'codex-sidebar-section',
   'codex-sidebar-footer',
   'codex-main-pane',
-  'codemax-minimal-shell',
+  'codeapex-minimal-shell',
   'search-command-palette',
 ]) {
   assertIncludes('App.tsx', app, marker);
@@ -294,7 +294,7 @@ for (const marker of [
   '.codex-contract-grid',
   '.codex-send-button',
   '.codex-settings-page',
-  '.codemax-minimal-shell',
+  '.codeapex-minimal-shell',
   '.home-page',
   '.home-composer-shell',
   '.home-project-row',

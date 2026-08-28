@@ -16,4 +16,4 @@ class HealthResponse(BaseModel):
 
 @router.get("", response_model=HealthResponse)
 def health() -> HealthResponse:
-    return HealthResponse(service="codemax-agent", status="ok", version=__version__)
+    return HealthResponse(service="codeapex-agent", status="ok", version=__version__)

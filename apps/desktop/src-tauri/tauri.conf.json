@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Codemax Agent Task Console",
+  "productName": "CodeApex Agent Task Console",
   "version": "0.0.0",
   "identifier": "com.codemax.agent-task-console",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Codemax Agent Task Console",
+        "title": "CodeApex Agent Task Console",
         "width": 1280,
         "height": 800,
         "minWidth": 1024,
@@ -27,10 +27,10 @@
     "active": true,
     "targets": "all",
     "icon": [
-      "icons/CodeMax.ico"
+      "icons/CodeApex.ico"
     ],
     "resources": {
-      "../../../output/runtime/agent/codemax-agent.exe": "agent/codemax-agent.exe"
+      "../../../output/runtime/agent/codeapex-agent.exe": "agent/codeapex-agent.exe"
     }
   }
 }

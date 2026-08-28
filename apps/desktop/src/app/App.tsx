@@ -112,7 +112,7 @@ export function App() {
   return (
     <main
       className={cn(
-        'app-shell codex-desktop-shell codemax-minimal-shell search-command-palette min-h-screen bg-background text-foreground',
+        'app-shell codex-desktop-shell codeapex-minimal-shell search-command-palette min-h-screen bg-background text-foreground',
         `theme-${theme}`,
         compactMode && 'is-compact',
         highContrastMode && 'is-high-contrast',

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://codemax.local/contracts/ipc.schema.json",
-  "title": "Codemax IPC Contract",
+  "$id": "https://codeapex.local/contracts/ipc.schema.json",
+  "title": "CodeApex IPC Contract",
   "type": "object",
   "properties": {
     "commands": {
@@ -1858,7 +1858,7 @@
       "type": "object",
       "properties": {
         "service": {
-          "const": "codemax-agent"
+          "const": "codeapex-agent"
         },
         "status": {
           "const": "ok"

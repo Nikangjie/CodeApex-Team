@@ -3,9 +3,9 @@ use tauri::{AppHandle, Emitter};
 
 use crate::exec::{CommandExecutionResult, CommandFinishedEvent, CommandOutputEvent};
 
-pub const APP_READY_EVENT: &str = "codemax://app-ready";
-pub const COMMAND_OUTPUT_EVENT: &str = "codemax://command-output";
-pub const COMMAND_FINISHED_EVENT: &str = "codemax://command-finished";
+pub const APP_READY_EVENT: &str = "codeapex://app-ready";
+pub const COMMAND_OUTPUT_EVENT: &str = "codeapex://command-output";
+pub const COMMAND_FINISHED_EVENT: &str = "codeapex://command-finished";
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -18,7 +18,7 @@ pub fn emit_app_ready(app: &AppHandle) -> tauri::Result<()> {
     app.emit(
         APP_READY_EVENT,
         AppReadyPayload {
-            service: "codemax-desktop",
+            service: "codeapex-desktop",
             version: env!("CARGO_PKG_VERSION"),
         },
     )

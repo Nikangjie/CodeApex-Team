@@ -269,7 +269,7 @@ fn model_connection_reports_missing_api_key_without_leaking_secret() {
         id: None,
         provider: "openai-compatible".to_string(),
         base_url: "https://api.example.test/v1".to_string(),
-        model_name: "codemax-test".to_string(),
+        model_name: "codeapex-test".to_string(),
         api_key: None,
         clear_api_key: false,
     }).expect("save config");

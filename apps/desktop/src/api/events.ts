@@ -2,9 +2,9 @@ import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 
 import type { CommandFinishedEvent, CommandOutputEvent } from '@/types/domain';
 
-export const APP_READY_EVENT = 'codemax://app-ready';
-export const COMMAND_OUTPUT_EVENT = 'codemax://command-output';
-export const COMMAND_FINISHED_EVENT = 'codemax://command-finished';
+export const APP_READY_EVENT = 'codeapex://app-ready';
+export const COMMAND_OUTPUT_EVENT = 'codeapex://command-output';
+export const COMMAND_FINISHED_EVENT = 'codeapex://command-finished';
 
 export interface AppReadyPayload {
   service: string;

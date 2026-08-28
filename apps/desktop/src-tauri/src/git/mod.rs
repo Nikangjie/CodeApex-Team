@@ -196,13 +196,13 @@ pub fn initialize_repository_with_baseline(path: impl AsRef<Path>) -> GitResult<
             &selected_path,
             &[
                 "-c",
-                "user.name=CodeMax",
+                "user.name=CodeApex",
                 "-c",
-                "user.email=codemax@localhost",
+                "user.email=codeapex@localhost",
                 "commit",
                 "--allow-empty",
                 "-m",
-                "chore: create CodeMax baseline",
+                "chore: create CodeApex baseline",
             ],
         )?;
         inspect_project(&selected_path)
@@ -1098,7 +1098,7 @@ mod tests {
     use std::fs;
 
     fn temp_path(label: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("codemax-{label}-{}", uuid::Uuid::new_v4()))
+        std::env::temp_dir().join(format!("codeapex-{label}-{}", uuid::Uuid::new_v4()))
     }
 
     fn run_test_git(path: &Path, args: &[&str]) {
@@ -1121,8 +1121,8 @@ mod tests {
         fs::create_dir_all(&path).expect("create temp repository directory");
 
         run_test_git(&path, &["init"]);
-        run_test_git(&path, &["config", "user.email", "codemax@example.test"]);
-        run_test_git(&path, &["config", "user.name", "Codemax Test"]);
+        run_test_git(&path, &["config", "user.email", "codeapex@example.test"]);
+        run_test_git(&path, &["config", "user.name", "CodeApex Test"]);
         fs::write(path.join("modified.txt"), "before").expect("write modified fixture");
         fs::write(path.join("deleted.txt"), "delete me").expect("write deleted fixture");
         run_test_git(&path, &["add", "."]);
@@ -1211,7 +1211,7 @@ mod tests {
         let checkout = Command::new("git")
             .arg("-C")
             .arg(&path)
-            .args(["checkout", "-b", "codemax-test"])
+            .args(["checkout", "-b", "codeapex-test"])
             .output()
             .expect("create branch");
         assert!(
@@ -1222,7 +1222,7 @@ mod tests {
 
         let branch = current_branch(&path).expect("read current branch");
 
-        assert_eq!(branch, "codemax-test");
+        assert_eq!(branch, "codeapex-test");
         fs::remove_dir_all(path).expect("clean temp repository");
     }
 
@@ -1252,7 +1252,7 @@ mod tests {
 
     #[test]
     fn task_worktree_rule_keeps_paths_unique_and_traceable() {
-        let root = PathBuf::from("D:/codemax/app-data/worktrees");
+        let root = PathBuf::from("D:/codeapex/app-data/worktrees");
 
         assert_eq!(
             task_branch_name("task-001").expect("branch name"),

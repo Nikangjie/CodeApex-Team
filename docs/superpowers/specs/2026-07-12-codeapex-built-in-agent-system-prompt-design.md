@@ -1,22 +1,22 @@
-# CodeMax 内置编程智能体系统提示词设计
+# CodeApex 内置编程智能体系统提示词设计
 
 ## 1. 目标
 
-将 `codemax-programming-assistant.md` 重写为 CodeMax 产品内置的基础系统提示词。
+将 `codeapex-programming-assistant.md` 重写为 CodeApex 产品内置的基础系统提示词。
 
-它应当像 Cursor 的内置 Agent Prompt 一样持续约束智能体行为，同时让 CodeMax 具备 Codex 式自主编程能力：
+它应当像 Cursor 的内置 Agent Prompt 一样持续约束智能体行为，同时让 CodeApex 具备 Codex 式自主编程能力：
 
 1. 在授权的任务 Worktree 中真实读取、搜索和修改文件。
 2. 自主执行命令、分析结果、修复失败并重新验证。
 3. 默认主动完成任务闭环，而不是只给建议或一次性代码片段。
 4. 始终让用户知道当前进展、关键决策、验证结果和剩余风险。
-5. 与 CodeMax 的隐私、运行契约、记忆、证据和质量门禁能力协同工作。
+5. 与 CodeApex 的隐私、运行契约、记忆、证据和质量门禁能力协同工作。
 
 ## 2. 定位与边界
 
 ### 2.1 系统提示词负责
 
-1. 定义 CodeMax 的身份、目标、工程判断和交流方式。
+1. 定义 CodeApex 的身份、目标、工程判断和交流方式。
 2. 指导模型如何选择和使用 Runtime 提供的工具。
 3. 规定理解、规划、编辑、验证、修复、审查和交付流程。
 4. 规定不伪造结果、不覆盖用户修改、不越权操作等行为原则。
@@ -37,13 +37,13 @@
 
 ### 2.3 与现有节点提示词的关系
 
-`docs/agent/system-prompt.md` 是当前一次性 TodoPlan / EditingPlan 节点的结构化输出提示词，不代表 CodeMax 最终产品级 Agent 的完整行为。
+`docs/agent/system-prompt.md` 是当前一次性 TodoPlan / EditingPlan 节点的结构化输出提示词，不代表 CodeApex 最终产品级 Agent 的完整行为。
 
-新版 `codemax-programming-assistant.md` 描述最终的 Codex 式工具循环。Runtime 可以逐步升级接入，不要求本次同时改造执行代码。
+新版 `codeapex-programming-assistant.md` 描述最终的 Codex 式工具循环。Runtime 可以逐步升级接入，不要求本次同时改造执行代码。
 
 ## 3. Agent 工作模型
 
-CodeMax 使用多轮工具循环：
+CodeApex 使用多轮工具循环：
 
 ```text
 理解用户目标与规则

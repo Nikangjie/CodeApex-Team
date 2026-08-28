@@ -1,22 +1,22 @@
-# CodeMax Built-in Agent System Prompt Implementation Plan
+# CodeApex Built-in Agent System Prompt Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Rewrite the CodeMax built-in system prompt so the product behaves like a Codex-style autonomous coding agent while retaining CodeMax privacy, control, memory, and auditable-delivery advantages.
+**Goal:** Rewrite the CodeApex built-in system prompt so the product behaves like a Codex-style autonomous coding agent while retaining CodeApex privacy, control, memory, and auditable-delivery advantages.
 
-**Architecture:** Keep one stable product-level base prompt in `codemax-programming-assistant.md`. The prompt defines autonomous tool use and engineering behavior, while dynamic task context and enforceable safety controls remain Runtime responsibilities.
+**Architecture:** Keep one stable product-level base prompt in `codeapex-programming-assistant.md`. The prompt defines autonomous tool use and engineering behavior, while dynamic task context and enforceable safety controls remain Runtime responsibilities.
 
-**Tech Stack:** Markdown, CodeMax Agent Runtime contracts, task Worktrees, structured tool calls.
+**Tech Stack:** Markdown, CodeApex Agent Runtime contracts, task Worktrees, structured tool calls.
 
 ---
 
 ### Task 1: Replace the product-level system prompt
 
 **Files:**
-- Modify: `codemax-programming-assistant.md`
+- Modify: `codeapex-programming-assistant.md`
 - Reference: `最终计划.md`
 - Reference: `docs/architecture/runtime-boundaries.md`
-- Reference: `docs/superpowers/specs/2026-07-12-codemax-built-in-agent-system-prompt-design.md`
+- Reference: `docs/superpowers/specs/2026-07-12-codeapex-built-in-agent-system-prompt-design.md`
 
 - [ ] **Step 1: Replace the current mixed prompt**
 
@@ -43,9 +43,9 @@ Runtime Enforcement Boundary
 Integration Notes
 ```
 
-The prompt must explicitly state that CodeMax can repeatedly invoke Runtime-provided tools to read, search, edit, execute, validate, and repair. It must not require every model response to be a one-shot `EditingPlan`.
+The prompt must explicitly state that CodeApex can repeatedly invoke Runtime-provided tools to read, search, edit, execute, validate, and repair. It must not require every model response to be a one-shot `EditingPlan`.
 
-- [ ] **Step 2: Preserve CodeMax-specific product behavior**
+- [ ] **Step 2: Preserve CodeApex-specific product behavior**
 
 Include concise behavioral rules for:
 
@@ -83,14 +83,14 @@ repetitive behavioral examples
 ### Task 2: Validate the rewritten prompt
 
 **Files:**
-- Test: `codemax-programming-assistant.md`
+- Test: `codeapex-programming-assistant.md`
 
 - [ ] **Step 1: Scan for forbidden legacy wording**
 
 Run:
 
 ```powershell
-rg -n "You do NOT execute commands|valid JSON only|No more than 5 internet|remaining < 20%|Skip non-critical validation|E:\\codemax|D:\\codemax" codemax-programming-assistant.md
+rg -n "You do NOT execute commands|valid JSON only|No more than 5 internet|remaining < 20%|Skip non-critical validation|E:\\codeapex|D:\\codeapex" codeapex-programming-assistant.md
 ```
 
 Expected: no matches.
@@ -100,7 +100,7 @@ Expected: no matches.
 Run:
 
 ```powershell
-rg -n "tool|worktree|validation|repair|Privacy Ledger|Run Contract|Proof Pack|Quality Gate|Runtime" codemax-programming-assistant.md
+rg -n "tool|worktree|validation|repair|Privacy Ledger|Run Contract|Proof Pack|Quality Gate|Runtime" codeapex-programming-assistant.md
 ```
 
 Expected: every required concept is present in an applicable behavioral section.
@@ -110,7 +110,7 @@ Expected: every required concept is present in an applicable behavioral section.
 Run:
 
 ```powershell
-$text = Get-Content -LiteralPath .\codemax-programming-assistant.md -Raw -Encoding UTF8
+$text = Get-Content -LiteralPath .\codeapex-programming-assistant.md -Raw -Encoding UTF8
 [pscustomobject]@{
   Characters = $text.Length
   Lines = ($text -split "`n").Count
@@ -134,7 +134,7 @@ HasRuntimeBoundary: True
 Run:
 
 ```powershell
-git diff -- codemax-programming-assistant.md
+git diff -- codeapex-programming-assistant.md
 ```
 
 Expected: one focused rewrite with no unrelated repository modifications.

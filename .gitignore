@@ -13,7 +13,8 @@ task_plan.md
 
 # Frontend
 node_modules/
-.superpowers/brainstorm/
+.playwright-cli/
+.superpowers/
 dist/
 build/
 .vite/
