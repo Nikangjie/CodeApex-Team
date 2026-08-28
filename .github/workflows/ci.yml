@@ -23,7 +23,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run check
       - run: npm run build:desktop
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
